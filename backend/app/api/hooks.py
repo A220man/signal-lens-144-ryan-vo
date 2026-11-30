@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field
 # Transcript JSONL entry model
 class TranscriptEntry(BaseModel):
     """A single entry from a transcript JSONL log."""
+    model_config = {"protected_namespaces": ()}
     prompt_id: str = Field(..., description="Unique identifier for the prompt session")
     session_type: str = Field(..., description="Either 'main' or 'subagent'")
     event_type: str = Field(..., description="Event type: 'open', 'router', 'playbook', 'principle'")
