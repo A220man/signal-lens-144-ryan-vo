@@ -45,9 +45,9 @@ Acceptance:
 - Compute opens per 100 prompts for main vs subagent
 - Compare before/after hook changes
 
-Implementation: `backend/app/api/hooks.py`, `backend/app/models/transcript.py`
+Implementation: `backend/app/api/hooks.py`
 
-Tests: `backend/tests/test_hooks_ingest.py`, `backend/tests/test_hooks_effectiveness.py`
+Tests: `backend/tests/test_hooks_ingest.py`, `backend/tests/test_hooks_effectiveness.py`, `backend/tests/test_hooks_prompt_counting.py`
 
 ### oidc-auth — OIDC Keycloak authentication with SPA PKCE
 

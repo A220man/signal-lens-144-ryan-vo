@@ -70,12 +70,12 @@
         "Compare before/after hook changes"
       ],
       "implementation": [
-        "backend/app/api/hooks.py",
-        "backend/app/models/transcript.py"
+        "backend/app/api/hooks.py"
       ],
       "tests": [
         "backend/tests/test_hooks_ingest.py",
-        "backend/tests/test_hooks_effectiveness.py"
+        "backend/tests/test_hooks_effectiveness.py",
+        "backend/tests/test_hooks_prompt_counting.py"
       ]
     },
     {

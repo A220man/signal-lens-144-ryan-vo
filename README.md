@@ -1,6 +1,6 @@
 # Signal Lens — Ryan Vo
 
-Current version: `1.8.0`.
+Current version: `1.9.0`.
 
 > Work in progress. This checkpoint may be incomplete or fail tests. See PLAN.md and STATUS.md before use.
 
@@ -128,9 +128,11 @@ graph TB
 - `GET /api/workflows/{id}` - Get workflow status and reviews
 - `POST /api/workflows/{id}/reviewers` - Add cross-provider reviewers
 
-### Hook Analysis (Planned)
-- `POST /api/hooks/ingest` - Ingest transcript logs
-- `GET /api/hooks/effectiveness` - Get effectiveness metrics
+### Hook Analysis
+- `POST /api/hooks/ingest` - Ingest transcript logs (JSONL batch)
+- `POST /api/hooks/ingest-file` - Ingest a local transcript JSONL file upload
+- `GET /api/hooks/effectiveness` - Opens per 100 distinct prompts, by session type
+- `POST /api/hooks/compare` - Before/after deltas between two metric snapshots
 
 ## Security
 

@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.9.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.9.0 — work-in-progress checkpoint
+
+- **Fixed**: `total_prompts` counts distinct `prompt_id` values, not transcript event
+  rows; `opens_per_100` is now normalized per prompt. Multi-event prompts previously
+  inflated the denominator and deflated the open rate.
+- **Added**: `POST /api/hooks/compare` exposes before/after metric deltas over HTTP.
+- **Added**: `backend/tests/test_hooks_prompt_counting.py` covering distinct-prompt
+  normalization and the compare endpoint.
+- **Corrected**: PLAN.md no longer cites the nonexistent
+  `backend/app/models/transcript.py`.
+- **Known issues**: hook-effectiveness-analyzer stays in_progress; no independent
+  review of this checkpoint. See STATUS.md.
+
 ## 1.8.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
