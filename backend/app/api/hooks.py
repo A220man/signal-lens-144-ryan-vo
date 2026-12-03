@@ -180,7 +180,7 @@ async def compute_metrics():
     results: list[OpensMetrics] = []
     
     for session_type, entries in by_session.items():
-        total_prompts = len(entries)
+        total_prompts = len({e.prompt_id for e in entries})
         open_count = sum(1 for e in entries if e.event_type == "open")
         opens_per_100 = (open_count / total_prompts * 100) if total_prompts > 0 else 0.0
         
@@ -199,5 +199,11 @@ async def compute_metrics():
         ))
     
     _metrics_store = results
+
+
+@router.post("/compare", summary="Compare two metric snapshots (before/after hook changes)")
+async def compare_metric_snapshots(before: List[OpensMetrics], after: List[OpensMetrics]):
+    """Return per-session-type deltas between two effectiveness snapshots."""
+    return compare_metrics(before, after)
 
 
