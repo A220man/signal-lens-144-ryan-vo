@@ -38,7 +38,7 @@ Tests: `backend/tests/test_workflows.py`
 
 ### hook-effectiveness-analyzer — Hook effectiveness measurement from transcripts
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - Ingest local transcript logs (JSONL)
