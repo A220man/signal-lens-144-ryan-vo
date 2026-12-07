@@ -62,7 +62,7 @@
     },
     {
       "id": "hook-effectiveness-analyzer",
-      "status": "in_progress",
+      "status": "done",
       "title": "Hook effectiveness measurement from transcripts",
       "acceptance": [
         "Ingest local transcript logs (JSONL)",
