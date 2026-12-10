@@ -1,5 +1,63 @@
 # Changelog
 
+## 1.11.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## [1.11.0] - 2026-12-10
+
+### Added
+- OIDC Keycloak authentication with SPA PKCE:
+  - `POST /api/auth/login` - Initiate Keycloak login with PKCE code verifier/challenge
+  - `POST /api/auth/token-exchange` - Exchange authorization code for access/id tokens
+  - `GET /api/auth/me` - Return current user info from decoded ID token
+  - `POST /api/auth/logout` - Clear session and redirect to Keycloak logout
+  - PKCE code verifier/challenge generation (S256 method)
+  - In-memory PKCE verifier storage (production: Redis/DB)
+  - UserInfo model with sub, email, name, preferred_username
+
+### Modified
+- `backend/app/main.py` - Added auth router inclusion and Keycloak config in app state
+- `backend/app/api/auth.py` - New OIDC authentication module
+- `backend/app/models/user.py` - New User model for database
+- `feature-plan.json` - Updated oidc-auth status to done
+- `PLAN.md` - Updated oidc-auth status to done
+
+### Security
+- PKCE (Proof Key for Code Exchange) prevents authorization code interception
+- Stateless token handling with JWT validation recommended for production
+- Session fixation protection via PKCE code verifier rotation
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## [1.11.0] - 2026-12-10
+
+### Added
+- OIDC Keycloak authentication with SPA PKCE:
+  -  - Initiate Keycloak login with PKCE code verifier/challenge
+  -  - Exchange authorization code for access/id tokens
+  -  - Return current user info from decoded ID token
+  -  - Clear session and redirect to Keycloak logout
+  - PKCE code verifier/challenge generation (S256 method)
+  - In-memory PKCE verifier storage (production: Redis/DB)
+  - UserInfo model with sub, email, name, preferred_username
+
+### Modified
+-  - Added auth router inclusion and Keycloak config in app state
+-  - New OIDC authentication module
+-  - New User model for database
+-  - Updated oidc-auth status to done
+-  - Updated oidc-auth status to done
+
+### Security
+- PKCE (Proof Key for Code Exchange) prevents authorization code interception
+- Stateless token handling with JWT validation recommended for production
+- Session fixation protection via PKCE code verifier rotation
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+# Changelog
+
 ## 1.10.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.

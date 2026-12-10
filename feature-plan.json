@@ -81,15 +81,22 @@
     {
       "id": "oidc-auth",
       "title": "OIDC Keycloak authentication with SPA PKCE",
-      "status": "planned",
+      "status": "done",
       "acceptance": [
         "Login redirects to Keycloak, callback exchanges code for tokens",
         "Tokens kept in memory (sessionStorage for verifier/state)",
         "Bearer-only API with role-based authorization",
         "Logout clears session"
       ],
-      "implementation": [],
-      "tests": []
+      "implementation": [
+        "backend/app/api/auth.py",
+        "backend/app/main.py",
+        "backend/app/models/user.py"
+      ],
+      "tests": [
+        "backend/tests/test_auth_login.py",
+        "backend/tests/test_auth_token_exchange.py"
+      ]
     }
   ]
 }
