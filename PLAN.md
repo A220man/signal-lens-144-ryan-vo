@@ -51,11 +51,15 @@ Tests: `backend/tests/test_hooks_ingest.py`, `backend/tests/test_hooks_effective
 
 ### oidc-auth — OIDC Keycloak authentication with SPA PKCE
 
-Status: planned
+Status: done
 
 Acceptance:
 - Login redirects to Keycloak, callback exchanges code for tokens
 - Tokens kept in memory (sessionStorage for verifier/state)
 - Bearer-only API with role-based authorization
 - Logout clears session
+
+Implementation: `backend/app/api/auth.py`, `backend/app/main.py`, `backend/app/models/user.py`
+
+Tests: `backend/tests/test_auth_login.py`, `backend/tests/test_auth_token_exchange.py`
 
