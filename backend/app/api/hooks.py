@@ -49,9 +49,10 @@ def compare_metrics(
     """Compute before/after delta for hook effectiveness metrics.
     
     Returns dict mapping session_type to dict of field deltas.
-    Only includes fields that changed (non-zero delta).
+    Only includes numeric fields that changed (non-zero delta).
     Numeric fields: total_prompts, open_count, opens_per_100, router_count,
-    playbook_count, principle_count. session_type is excluded from delta.
+    playbook_count, principle_count. session_type is always excluded from delta
+    and is used only as the mapping key, never as a delta field.
     """
     numeric_fields = ["total_prompts", "open_count", "opens_per_100",
                       "router_count", "playbook_count", "principle_count"]
@@ -97,6 +98,11 @@ def compare_metrics(
         
         if changes:
             delta[st] = changes
+    
+    # Defensive check: ensure session_type is never included in delta
+    # (it is used only as the mapping key, never as a delta field)
+    for st in delta:
+        assert 'session_type' not in delta[st], f'session_type found in delta for {st}'
     
     return delta
 
