@@ -79,17 +79,17 @@ def compare_metrics(
         if before_m is None:
             # Session type is new (only in after) - diff = after - 0 = after values
             for field in numeric_fields:
-                if field in after_m.model_fields:
+                if field in OpensMetrics.model_fields:
                     changes[field] = getattr(after_m, field)
         elif after_m is None:
             # Session type disappeared (only in before) - diff = 0 - before = -before values
             for field in numeric_fields:
-                if field in before_m.model_fields:
+                if field in OpensMetrics.model_fields:
                     changes[field] = -getattr(before_m, field)
         else:
             # Session type in both before and after - compute diffs
             for field in numeric_fields:
-                if field in before_m.model_fields and field in after_m.model_fields:
+                if field in OpensMetrics.model_fields and field in OpensMetrics.model_fields:
                     before_val = getattr(before_m, field)
                     after_val = getattr(after_m, field)
                     diff = after_val - before_val
